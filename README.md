@@ -21,7 +21,7 @@ python3 -m unittest -q        # tests
 
 If local run hits `CERTIFICATE_VERIFY_FAILED` (python.org builds on macOS): prefix `SSL_CERT_FILE=/etc/ssl/cert.pem`. GitHub Actions doesn't need it.
 
-Env: `GEMINI_API_KEY` (optional), `GEMINI_MODEL` (default `gemini-2.5-flash`), `GH_TOKEN` (Actions provides it).
+Env: `GEMINI_API_KEY` (optional), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`; falls back to `gemini-3.8-flash`, `gemini-flash-latest` on error), `GH_TOKEN` (Actions provides it).
 
 ## Notes
 - Cron `30 14 * * *` UTC = 20:00 IST. GitHub may start scheduled runs 5–20 min late.

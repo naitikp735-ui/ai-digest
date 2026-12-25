@@ -366,13 +366,19 @@ def main():
     if len(items) < 3:
         sys.exit("Not enough items fetched; feeds may be down.")
 
-    key, model = os.environ.get("GEMINI_API_KEY", "").strip(), os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    models = list(dict.fromkeys(m.strip() for m in (
+        os.environ.get("GEMINI_MODEL", ""), "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"
+    ) if m.strip()))
     summary = None
     if key:
-        try:
-            summary = llm_summary(items, now, key, model)
-        except Exception as e:
-            print(f"LLM failed, using fallback: {e}", file=sys.stderr)
+        for model in models:
+            try:
+                summary = llm_summary(items, now, key, model)
+                print(f"Summary by {model}")
+                break
+            except Exception as e:
+                print(f"LLM failed with {model}: {e}", file=sys.stderr)
     else:
         print("No GEMINI_API_KEY, using fallback summary", file=sys.stderr)
 
